@@ -50,21 +50,7 @@ jobs:
       - name: Build release body
         run: |
           version="${GITHUB_REF_NAME#v}"
-          notes="$(awk -v ver="$version" '
-            /^## / {
-              if (found) exit
-              heading = $0
-              sub(/^## /, "", heading)
-              sub(/[[:space:]]+-.*$/, "", heading)
-              if (heading == ver) { found = 1; next }
-              next
-            }
-            found && /^[[:space:]]*$/ { blanks = blanks "\n"; next }
-            found {
-              if (blanks != "") { printf "%s", blanks; blanks = "" }
-              print
-            }
-          ' CHANGELOG.md)"
+          notes="$(npx --yes @nilambar/flatlog@2.1.0 get-release-notes "$version")"
           [ -n "$notes" ] || { echo "no notes for $version" >&2; exit 1; }
 
           previous="$(git describe --tags --abbrev=0 "${GITHUB_REF_NAME}^" 2>/dev/null || true)"
