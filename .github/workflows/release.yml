@@ -49,15 +49,36 @@ jobs:
 
       - name: Build release body
         run: |
-          if prev="$(git describe --tags --abbrev=0 "${GITHUB_REF_NAME}^" 2>/dev/null)"; then
-            url="https://github.com/${GITHUB_REPOSITORY}/compare/${prev}...${GITHUB_REF_NAME}"
-          else
-            url="https://github.com/${GITHUB_REPOSITORY}/commits/${GITHUB_REF_NAME}"
-          fi
-          printf '%s\n' "$url" > release-body.md
+          version="${GITHUB_REF_NAME#v}"
+          notes="$(awk -v ver="$version" '
+            /^## / {
+              if (found) exit
+              heading = $0
+              sub(/^## /, "", heading)
+              sub(/[[:space:]]+-.*$/, "", heading)
+              if (heading == ver) { found = 1; next }
+              next
+            }
+            found && /^[[:space:]]*$/ { blanks = blanks "\n"; next }
+            found {
+              if (blanks != "") { printf "%s", blanks; blanks = "" }
+              print
+            }
+          ' CHANGELOG.md)"
+          [ -n "$notes" ] || { echo "no notes for $version" >&2; exit 1; }
+
+          previous="$(git describe --tags --abbrev=0 "${GITHUB_REF_NAME}^" 2>/dev/null || true)"
+
+          {
+            printf '%s\n' "$notes"
+            if [ -n "$previous" ] && [ "$previous" != "$GITHUB_REF_NAME" ]; then
+              printf '\n**Full Changelog**: %s/%s/compare/%s...%s\n' \
+                "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$previous" "$GITHUB_REF_NAME"
+            fi
+          } > "$RUNNER_TEMP/release-notes.md"
 
       - name: Attach binaries to GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v2.6.2
         with:
           files: dist/*
-          body_path: release-body.md
+          body_path: ${{ runner.temp }}/release-notes.md
