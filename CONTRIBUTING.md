@@ -54,7 +54,7 @@ Add entries under an `## X.X.X - YYYY-MM-DD` placeholder block while developing,
 validate before pushing a release:
 
 ```bash
-npx @nilambar/flatlog validate <version>
+npx @nilambar/flatlog@3.0.0 validate <version>
 ```
 
 ## Release

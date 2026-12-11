@@ -24,7 +24,7 @@ needed. Network access is required only at runtime, not for the quality gate.
   `SetIndent("", "  ")` and `SetEscapeHTML(false)`.
 - **Changelog.** `CHANGELOG.md` follows flatlog: newest-first
   `## X.Y.Z - YYYY-MM-DD`, bullets grouped Added/Changed/Fixed, lines ≤ 120.
-  Validate with `npx @nilambar/flatlog validate <version>` (scope required); the
+  Validate with `npx @nilambar/flatlog@3.0.0 validate <version>` (scope required); the
   top version must equal `main.go`'s `version`.
 - **Formatting.** Tabs (4-wide), LF, UTF-8, final newline; `gofmt` is
   authoritative. Never commit the root `domradar` binary.
@@ -36,7 +36,7 @@ Bump the version in exactly one place: the `const version` at the top of
 
 1. Set `const version = "X.Y.Z"` in `main.go` (single source of truth).
 2. Add the top `## X.Y.Z - YYYY-MM-DD` entry to `CHANGELOG.md`; it must match
-   `main.go`'s version. Validate with `npx @nilambar/flatlog validate X.Y.Z`.
+   `main.go`'s version. Validate with `npx @nilambar/flatlog@3.0.0 validate X.Y.Z`.
 3. Create tag `vX.Y.Z` (prefix required; the workflow triggers on `v*` only).
 4. The release workflow publishes only `domradar-darwin-arm64` (macOS 15+,
    CGO off), built with `-ldflags="-s -w -macos 15.0"`. Never add amd64.
