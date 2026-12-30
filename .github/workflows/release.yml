@@ -28,7 +28,7 @@ jobs:
           go build -trimpath -ldflags="-s -w -macos 15.0" -o dist/domradar-darwin-arm64 .
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: domradar-darwin-arm64
           path: dist/*
