@@ -2,11 +2,10 @@
 
 CLI tool to check domain name availability and pull detailed WHOIS/RDAP records.
 
-[![Latest release](https://img.shields.io/github/v/release/ernilambar/domradar?style=flat&logo=github&label=release&color=007ec6)](https://github.com/ernilambar/domradar/releases/latest)
-[![CI](https://img.shields.io/github/actions/workflow/status/ernilambar/domradar/tests.yml?branch=main&style=flat&logo=github&label=CI)](https://github.com/ernilambar/domradar/actions/workflows/tests.yml)
-[![macOS 15 or later, Apple Silicon](https://img.shields.io/badge/macOS%2015%2B-Apple%20Silicon-007ec6?style=flat&logo=apple)](#install)
-[![Go 1.27 or later](https://img.shields.io/github/go-mod/go-version/ernilambar/domradar?style=flat&logo=go&logoColor=white&label=Go&color=007ec6)](https://go.dev)
-[![License](https://img.shields.io/github/license/ernilambar/domradar?style=flat&label=License&color=007ec6)](LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/ernilambar/domradar?label=release&color=blue)](https://github.com/ernilambar/domradar/releases/latest)
+[![CI status](https://img.shields.io/github/actions/workflow/status/ernilambar/domradar/tests.yml?branch=main&label=CI)](https://github.com/ernilambar/domradar/actions/workflows/tests.yml)
+[![Supported platforms](https://img.shields.io/badge/platform-macOS%2015%2B-blue?logo=apple)](#install)
+[![License](https://img.shields.io/github/license/ernilambar/domradar?label=license&color=blue)](LICENSE)
 
 Availability checks use **RDAP** (JSON over HTTPS, via the IANA bootstrap registry)
 whenever the TLD supports it — a clean 404 means "available." For TLDs without RDAP,
